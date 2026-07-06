@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PollMe | Policy Alignment Quiz</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css?v=16">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Navigation Header -->
+        <header class="app-header">
+            <div class="logo">
+                <i class="fa-solid fa-square-poll-vertical logo-icon"></i>
+                <span class="logo-text">Poll<span class="highlight">Me</span></span>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- State 1: Welcome/Start Screen -->
+            <section id="welcome-section" class="card active">
+                <div class="hero-content">
+                    <div class="hero-grid">
+                        <div class="hero-copy">
+                            <div class="badge">Live policy poll</div>
+                            <h1>Vote on the issues. See who lines up.</h1>
+                            <p class="subtitle">Choose an election, answer a short set of neutral questions, and get a clear candidate match with sources behind every result.</p>
+                        </div>
+                        <div class="poll-preview" aria-hidden="true">
+                            <div class="poll-preview-header">
+                                <span>Sample poll</span>
+                                <i class="fa-solid fa-square-poll-vertical"></i>
+                            </div>
+                            <div class="poll-preview-question">Which policy approach best matches your view?</div>
+                            <div class="poll-preview-option top">
+                                <span>Invest in local services</span>
+                                <strong>46%</strong>
+                            </div>
+                            <div class="poll-preview-bar"><span style="width: 46%;"></span></div>
+                            <div class="poll-preview-option">
+                                <span>Lower household costs</span>
+                                <strong>34%</strong>
+                            </div>
+                            <div class="poll-preview-bar"><span style="width: 34%;"></span></div>
+                            <div class="poll-preview-option">
+                                <span>Strengthen public safety</span>
+                                <strong>20%</strong>
+                            </div>
+                            <div class="poll-preview-bar"><span style="width: 20%;"></span></div>
+                        </div>
+                    </div>
+                    
+                    <div class="agent-architecture-diagram" aria-label="How PollMe works">
+                        <h3>How it works</h3>
+                        <div class="diagram-nodes">
+                            <div class="node">
+                                <i class="fa-solid fa-check-to-slot"></i>
+                                <span>Pick election</span>
+                            </div>
+                            <div class="arrow"><i class="fa-solid fa-arrow-right"></i></div>
+                            <div class="node">
+                                <i class="fa-solid fa-list-check"></i>
+                                <span>Answer questions</span>
+                            </div>
+                            <div class="arrow"><i class="fa-solid fa-arrow-right"></i></div>
+                            <div class="node">
+                                <i class="fa-solid fa-scale-balanced"></i>
+                                <span>Compare stances</span>
+                            </div>
+                            <div class="arrow"><i class="fa-solid fa-arrow-right"></i></div>
+                            <div class="node">
+                                <i class="fa-solid fa-book-bookmark"></i>
+                                <span>Review sources</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Search bar and list of elections -->
+                    <div class="search-container">
+                        <h3 class="search-section-title">Choose an election</h3>
+                        <div class="search-box-row">
+                            <div class="search-input-wrapper">
+                                <i class="fa-solid fa-magnifying-glass search-input-icon"></i>
+                                <input type="text" id="election-search" placeholder="Search by office, place, or year">
+                            </div>
+                            <button id="search-btn" class="btn btn-secondary">Search</button>
+                        </div>
+                        <div id="elections-list" class="elections-list">
+                            <!-- Election cards injected dynamically -->
+                        </div>
+                    </div>
+
+                    <button id="start-btn" class="btn btn-primary btn-large" style="margin-top: 1.5rem;" disabled>
+                        <span>Start quiz</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- State 2: Quiz Panel -->
+            <section id="quiz-section" class="card">
+                <div class="quiz-header">
+                    <span id="issue-badge" class="issue-tag">Climate & Energy</span>
+                    <div class="progress-container">
+                        <span id="progress-text">Question 1 of 5</span>
+                        <div class="progress-bar-bg">
+                            <div id="progress-bar-fill" class="progress-bar-fill" style="width: 20%;"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <h2 id="question-text" class="question-title">Loading question...</h2>
+                <div id="question-help" class="question-help"></div>
+                
+                <div id="options-container" class="options-list">
+                    <!-- Options injected dynamically by JS -->
+                </div>
+                
+                <div class="quiz-footer">
+                    <button id="prev-btn" class="btn btn-secondary" disabled>
+                        <i class="fa-solid fa-arrow-left"></i>
+                        <span>Previous</span>
+                    </button>
+                    <button id="next-btn" class="btn btn-primary" disabled>
+                        <span>Next</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+                <div class="quiz-home-row">
+                    <button id="quiz-home-btn" class="btn btn-secondary btn-compact" type="button">
+                        <i class="fa-solid fa-house"></i>
+                        <span>Back to home</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- State 3: Results Panel -->
+            <section id="results-section" class="card">
+                <div class="results-header">
+                    <h2>Your Alignment Results</h2>
+                    <p class="subtitle">Based on your answers and available candidate policy information.</p>
+                </div>
+
+                <!-- Alignment Score Cards -->
+                <div id="candidates-container" class="candidates-grid">
+                    <!-- Dynamic Candidate Cards Injected Here -->
+                </div>
+
+                <!-- Detailed Explanation Panel -->
+                <div class="explanation-panel">
+                    <h3>
+                        <i class="fa-solid fa-brain"></i>
+                        <span>Why these results?</span>
+                    </h3>
+                    <div id="explanation-text" class="explanation-content">
+                        <!-- AI Explanation Injected Here -->
+                    </div>
+                </div>
+
+                <!-- Citations Check -->
+                <div class="citations-panel">
+                    <h3>
+                        <i class="fa-solid fa-book-bookmark"></i>
+                        <span>Sources</span>
+                    </h3>
+                    <p class="citations-intro">These sources were used to compare your answers with candidate positions:</p>
+                    <ul id="citations-list" class="citations-list">
+                        <!-- Citations Injected Here -->
+                    </ul>
+                </div>
+
+                <!-- Security logs -->
+                <div class="security-panel">
+                    <h3>
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <span>Quality checks</span>
+                    </h3>
+                    <div class="security-grid">
+                        <div class="security-item">
+                            <div class="security-label">
+                                <i class="fa-solid fa-lock"></i>
+                                <span>Input safety:</span>
+                            </div>
+                            <div id="sec-injection" class="security-value success">Active (Passed)</div>
+                        </div>
+                        <div class="security-item">
+                            <div class="security-label">
+                                <i class="fa-solid fa-clipboard-check"></i>
+                                <span>Source coverage:</span>
+                            </div>
+                            <div id="sec-citation" class="security-value success">100% Attributed</div>
+                        </div>
+                        <div class="security-item">
+                            <div class="security-label">
+                                <i class="fa-solid fa-key"></i>
+                                <span>Privacy:</span>
+                            </div>
+                            <div class="security-value info">Session only</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="actions-container">
+                    <button id="restart-btn" class="btn btn-primary btn-large result-action-btn">
+                        <i class="fa-solid fa-rotate-left"></i>
+                        <span>Retake same quiz</span>
+                    </button>
+                    <button id="home-btn" class="btn btn-secondary btn-large result-action-btn">
+                        <i class="fa-solid fa-house"></i>
+                        <span>Back to home</span>
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Loading Overlay -->
+        <div id="loading-overlay" class="loading-overlay">
+                <div class="loader-box">
+                    <div class="spinner"></div>
+                <h3 id="loader-title">Preparing your quiz...</h3>
+                <p id="loader-subtitle">Gathering policy information for this election.</p>
+                <div class="agent-checklist">
+                    <div class="check-item" id="check-research">
+                        <span class="check-circle"><i class="fa-solid fa-check"></i></span>
+                        <span class="check-label">Finding candidate policy information</span>
+                    </div>
+                    <div class="check-item" id="check-generate">
+                        <span class="check-circle"><i class="fa-solid fa-check"></i></span>
+                        <span class="check-label">Creating neutral answer choices</span>
+                    </div>
+                    <div class="check-item" id="check-review">
+                        <span class="check-circle"><i class="fa-solid fa-check"></i></span>
+                        <span class="check-label">Checking clarity and balance</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>PollMe © 2026 - Policy alignment results are informational and depend on available public sources.</p>
+        </footer>
+    </div>
+
+    <script src="app.js?v=15"></script>
+</body>
+</html>
