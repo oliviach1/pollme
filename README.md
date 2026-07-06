@@ -7,7 +7,7 @@ align with their views — by **testing what candidates have actually said**,
 not by recommending who to vote for. Built with Google ADK and a custom MCP
 server for the Kaggle **AI Agents Intensive: Vibe Coding Capstone Project**.
 
-**Capstone submission:** [Kaggle writeup](ADD_WRITEUP_LINK) · [Demo video](ADD_VIDEO_LINK)
+**Capstone submission:** [Kaggle writeup](ADD_WRITEUP_LINK) · [Demo video](https://youtu.be/YWW49vehAdk)
 
 **Author:** Olivia Chakraborty · **License:** Apache 2.0
 
